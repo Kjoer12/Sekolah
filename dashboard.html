@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sekolah Modern</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="logo-text">
+                        <h2>Sekolah Modern</h2>
+                        <p>Sistem Manajemen</p>
+                    </div>
+                </div>
+                <button class="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <i class="fas fa-home"></i>
+                    <span class="menu-text">Beranda</span>
+                </a>
+                <a href="siswa.html" class="menu-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span class="menu-text">Ruang Murid</span>
+                </a>
+                <a href="guru.html" class="menu-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span class="menu-text">Ruang Guru</span>
+                </a>
+                <a href="admin.html" class="menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span class="menu-text">Administrasi</span>
+                </a>
+                <a href="absensi.html" class="menu-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span class="menu-text">Absensi</span>
+                </a>
+                <a href="mapel.html" class="menu-item">
+                    <i class="fas fa-book"></i>
+                    <span class="menu-text">Mata Pelajaran</span>
+                </a>
+                <a href="soal.html" class="menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span class="menu-text">Soal Siswa</span>
+                </a>
+                <a href="pengumuman.html" class="menu-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+                <a href="profil.html" class="menu-item">
+                    <i class="fas fa-user"></i>
+                    <span class="menu-text">Profil</span>
+                </a>
+                <a href="javascript:void(0)" class="menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="menu-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <button class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <h2>Selamat datang, <span class="user-name-highlight">Administrator</span>!</h2>
+                    <p>Sistem Manajemen Sekolah Modern - Dashboard Utama</p>
+                </section>
+
+                <!-- Stats Cards -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon student">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-siswa">0</h3>
+                                <p>Siswa</p>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12% dari bulan lalu</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon teacher">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-guru">0</h3>
+                                <p>Guru</p>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>5% dari bulan lalu</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon class">
+                                <i class="fas fa-school"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-kelas">0</h3>
+                                <p>Kelas</p>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>2 kelas baru</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon subject">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-mapel">0</h3>
+                                <p>Mata Pelajaran</p>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>3 mapel baru</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Announcements -->
+                <div class="section-header">
+                    <h3>Aktivitas Terbaru</h3>
+                    <a href="#">Lihat Semua</a>
+                </div>
+                
+                <div class="recent-activity">
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon attendance">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Absensi Harian</h4>
+                                <p>Absensi siswa kelas X IPA 1 telah diinput</p>
+                            </div>
+                            <span class="activity-time">10:30</span>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon assignment">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Tugas Baru</h4>
+                                <p>Tugas Matematika telah diberikan</p>
+                            </div>
+                            <span class="activity-time">09:15</span>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon announcement">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Pengumuman</h4>
+                                <p>Pengumuman ujian tengah semester</p>
+                            </div>
+                            <span class="activity-time">08:00</span>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon exam">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Ujian</h4>
+                                <p>Ujian Bahasa Indonesia telah selesai</p>
+                            </div>
+                            <span class="activity-time">Kemarin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/crud.js"></script>
+    <script>
+        // Update dashboard stats saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            const siswaData = JSON.parse(localStorage.getItem('siswaData')) || [];
+            const guruData = JSON.parse(localStorage.getItem('guruData')) || [];
+            const kelasData = JSON.parse(localStorage.getItem('kelasData')) || [];
+            const mapelData = JSON.parse(localStorage.getItem('mapelData')) || [];
+            
+            document.querySelector('.stat-siswa').textContent = siswaData.length;
+            document.querySelector('.stat-guru').textContent = guruData.length;
+            document.querySelector('.stat-kelas').textContent = kelasData.length;
+            document.querySelector('.stat-mapel').textContent = mapelData.length;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Guru - Sekolah Modern</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="logo-text">
+                        <h2>Sekolah Modern</h2>
+                        <p>Sistem Manajemen</p>
+                    </div>
+                </div>
+                <button class="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span class="menu-text">Beranda</span>
+                </a>
+                <a href="siswa.html" class="menu-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span class="menu-text">Ruang Murid</span>
+                </a>
+                <a href="guru.html" class="menu-item active">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span class="menu-text">Ruang Guru</span>
+                </a>
+                <a href="admin.html" class="menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span class="menu-text">Administrasi</span>
+                </a>
+                <a href="absensi.html" class="menu-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span class="menu-text">Absensi</span>
+                </a>
+                <a href="mapel.html" class="menu-item">
+                    <i class="fas fa-book"></i>
+                    <span class="menu-text">Mata Pelajaran</span>
+                </a>
+                <a href="soal.html" class="menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span class="menu-text">Soal Siswa</span>
+                </a>
+                <a href="pengumuman.html" class="menu-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+                <a href="profil.html" class="menu-item">
+                    <i class="fas fa-user"></i>
+                    <span class="menu-text">Profil</span>
+                </a>
+                <a href="javascript:void(0)" class="menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="menu-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Ruang Guru</h1>
+                </div>
+                <div class="header-right">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <button class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Table Section -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Data Guru</h2>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchGuru" placeholder="Cari guru...">
+                            </div>
+                            <button class="btn btn-primary" onclick="showAddGuruModal()">
+                                <i class="fas fa-plus"></i> Tambah Guru
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table id="guruTable">
+                            <thead>
+                                <tr>
+                                    <th data-sortable="true">No</th>
+                                    <th data-sortable="true">NIP</th>
+                                    <th data-sortable="true">Nama</th>
+                                    <th data-sortable="true">Mata Pelajaran</th>
+                                    <th data-sortable="true">Kelas</th>
+                                    <th data-sortable="true">Telepon</th>
+                                    <th data-sortable="true">Email</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guruTableBody">
+                                <!-- Data akan dimuat via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="pagination" id="guruPagination">
+                        <!-- Pagination akan di-generate via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Tambah/Edit Guru -->
+    <div id="guruModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalGuruTitle">Tambah Guru Baru</h3>
+                <button class="modal-close" onclick="closeGuruModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="guruForm">
+                    <input type="hidden" id="guruId">
+                    
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label for="guruNip">NIP</label>
+                            <input type="text" id="guruNip" required>
+                        </div>
+                        <div class="form-group-full">
+                            <label for="guruNama">Nama Lengkap</label>
+                            <input type="text" id="guruNama" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label for="guruMapel">Mata Pelajaran</label>
+                            <select id="guruMapel" required>
+                                <option value="">Pilih Mata Pelajaran</option>
+                                <option value="Matematika">Matematika</option>
+                                <option value="Fisika">Fisika</option>
+                                <option value="Kimia">Kimia</option>
+                                <option value="Biologi">Biologi</option>
+                                <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                                <option value="Bahasa Inggris">Bahasa Inggris</option>
+                                <option value="Sejarah">Sejarah</option>
+                                <option value="Geografi">Geografi</option>
+                                <option value="Ekonomi">Ekonomi</option>
+                                <option value="Sosiologi">Sosiologi</option>
+                            </select>
+                        </div>
+                        <div class="form-group-full">
+                            <label for="guruKelas">Kelas yang Diajar</label>
+                            <input type="text" id="guruKelas" placeholder="Contoh: X IPA 1, X IPA 2" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label for="guruTelp">No. Telepon</label>
+                            <input type="tel" id="guruTelp" required>
+                        </div>
+                        <div class="form-group-full">
+                            <label for="guruEmail">Email</label>
+                            <input type="email" id="guruEmail" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-full">
+                        <label for="guruAlamat">Alamat</label>
+                        <textarea id="guruAlamat" rows="3" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeGuruModal()">Batal</button>
+                <button class="btn btn-primary" onclick="saveGuru()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/crud.js"></script>
+    <script>
+        let currentGuruPage = 1;
+        const guruItemsPerPage = 10;
+        let currentGuruData = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGuruData();
+            
+            // Setup search functionality
+            document.getElementById('searchGuru').addEventListener('input', function(e) {
+                filterGuruTable(e.target.value);
+            });
+        });
+        
+        function loadGuruData() {
+            currentGuruData = guruCRUD.getAll();
+            renderGuruTable(currentGuruPage);
+            setupGuruPagination(currentGuruData.length);
+        }
+        
+        function renderGuruTable(page) {
+            const tbody = document.getElementById('guruTableBody');
+            tbody.innerHTML = '';
+            
+            const startIndex = (page - 1) * guruItemsPerPage;
+            const endIndex = startIndex + guruItemsPerPage;
+            const pageData = currentGuruData.slice(startIndex, endIndex);
+            
+            pageData.forEach((guru, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${startIndex + index + 1}</td>
+                    <td>${guru.nip}</td>
+                    <td>${guru.nama}</td>
+                    <td>${guru.mata_pelajaran}</td>
+                    <td>${guru.kelas}</td>
+                    <td>${guru.telp}</td>
+                    <td>${guru.email}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon btn-edit" onclick="editGuru(${guru.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteGuru(${guru.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            if (pageData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-chalkboard-teacher" style="font-size: 3rem; color: #ddd; margin-bottom: 15px; display: block;"></i>
+                            <p>Tidak ada data guru</p>
+                            <button class="btn btn-primary" onclick="showAddGuruModal()" style="margin-top: 10px;">
+                                <i class="fas fa-plus"></i> Tambah Guru Pertama
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        function setupGuruPagination(totalItems) {
+            const pagination = document.getElementById('guruPagination');
+            pagination.innerHTML = '';
+            
+            const totalPages = Math.ceil(totalItems / guruItemsPerPage);
+            
+            // Previous button
+            const prevButton = document.createElement('button');
+            prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevButton.disabled = currentGuruPage === 1;
+            prevButton.addEventListener('click', () => {
+                if (currentGuruPage > 1) {
+                    currentGuruPage--;
+                    renderGuruTable(currentGuruPage);
+                    setupGuruPagination(totalItems);
+                }
+            });
+            pagination.appendChild(prevButton);
+            
+            // Page numbers
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentGuruPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.textContent = i;
+                pageButton.classList.toggle('active', i === currentGuruPage);
+                pageButton.addEventListener('click', () => {
+                    currentGuruPage = i;
+                    renderGuruTable(currentGuruPage);
+                    setupGuruPagination(totalItems);
+                });
+                pagination.appendChild(pageButton);
+            }
+            
+            // Next button
+            const nextButton = document.createElement('button');
+            nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextButton.disabled = currentGuruPage === totalPages;
+            nextButton.addEventListener('click', () => {
+                if (currentGuruPage < totalPages) {
+                    currentGuruPage++;
+                    renderGuruTable(currentGuruPage);
+                    setupGuruPagination(totalItems);
+                }
+            });
+            pagination.appendChild(nextButton);
+        }
+        
+        function filterGuruTable(searchTerm) {
+            const filteredData = guruCRUD.getAll().filter(guru => {
+                return Object.values(guru).some(value => 
+                    String(value).toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            });
+            
+            currentGuruData = filteredData;
+            currentGuruPage = 1;
+            renderGuruTable(currentGuruPage);
+            setupGuruPagination(filteredData.length);
+        }
+        
+        function showAddGuruModal() {
+            document.getElementById('modalGuruTitle').textContent = 'Tambah Guru Baru';
+            document.getElementById('guruForm').reset();
+            document.getElementById('guruId').value = '';
+            document.getElementById('guruModal').classList.add('active');
+        }
+        
+        function editGuru(id) {
+            const guru = guruCRUD.getById(id);
+            if (!guru) return;
+            
+            document.getElementById('modalGuruTitle').textContent = 'Edit Data Guru';
+            document.getElementById('guruId').value = guru.id;
+            document.getElementById('guruNip').value = guru.nip;
+            document.getElementById('guruNama').value = guru.nama;
+            document.getElementById('guruMapel').value = guru.mata_pelajaran;
+            document.getElementById('guruKelas').value = guru.kelas;
+            document.getElementById('guruTelp').value = guru.telp;
+            document.getElementById('guruEmail').value = guru.email;
+            document.getElementById('guruAlamat').value = guru.alamat;
+            
+            document.getElementById('guruModal').classList.add('active');
+        }
+        
+        function closeGuruModal() {
+            document.getElementById('guruModal').classList.remove('active');
+        }
+        
+        function saveGuru() {
+            const guruData = {
+                nip: document.getElementById('guruNip').value,
+                nama: document.getElementById('guruNama').value,
+                mata_pelajaran: document.getElementById('guruMapel').value,
+                kelas: document.getElementById('guruKelas').value,
+                telp: document.getElementById('guruTelp').value,
+                email: document.getElementById('guruEmail').value,
+                alamat: document.getElementById('guruAlamat').value
+            };
+            
+            const guruId = document.getElementById('guruId').value;
+            
+            if (guruId) {
+                // Update existing guru
+                guruCRUD.update(guruId, guruData);
+            } else {
+                // Add new guru
+                guruCRUD.create(guruData);
+            }
+            
+            closeGuruModal();
+            loadGuruData();
+        }
+        
+        function deleteGuru(id) {
+            showConfirmModal('Apakah Anda yakin ingin menghapus data guru ini?', function() {
+                guruCRUD.delete(id);
+                loadGuruData();
+            });
+        }
+    </script>
+</body>
+</html>

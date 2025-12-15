@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal Siswa - Sekolah Modern</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="logo-text">
+                        <h2>Sekolah Modern</h2>
+                        <p>Sistem Manajemen</p>
+                    </div>
+                </div>
+                <button class="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span class="menu-text">Beranda</span>
+                </a>
+                <a href="siswa.html" class="menu-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span class="menu-text">Ruang Murid</span>
+                </a>
+                <a href="guru.html" class="menu-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span class="menu-text">Ruang Guru</span>
+                </a>
+                <a href="admin.html" class="menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span class="menu-text">Administrasi</span>
+                </a>
+                <a href="absensi.html" class="menu-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span class="menu-text">Absensi</span>
+                </a>
+                <a href="mapel.html" class="menu-item">
+                    <i class="fas fa-book"></i>
+                    <span class="menu-text">Mata Pelajaran</span>
+                </a>
+                <a href="soal.html" class="menu-item active">
+                    <i class="fas fa-question-circle"></i>
+                    <span class="menu-text">Soal Siswa</span>
+                </a>
+                <a href="pengumuman.html" class="menu-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+                <a href="profil.html" class="menu-item">
+                    <i class="fas fa-user"></i>
+                    <span class="menu-text">Profil</span>
+                </a>
+                <a href="javascript:void(0)" class="menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="menu-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Bank Soal</h1>
+                </div>
+                <div class="header-right">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <button class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="showTab('pilihanGanda')">
+                            <i class="fas fa-check-circle"></i> Pilihan Ganda
+                        </button>
+                        <button class="tab-btn" onclick="showTab('essay')">
+                            <i class="fas fa-pen"></i> Essay
+                        </button>
+                    </div>
+                    
+                    <!-- Pilihan Ganda Tab -->
+                    <div id="pilihanGandaTab" class="tab-content active">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Soal Pilihan Ganda</h2>
+                                <div class="table-actions">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchPilihanGanda" placeholder="Cari soal...">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="showAddSoalModal('pilihan_ganda')">
+                                        <i class="fas fa-plus"></i> Tambah Soal
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table id="pilihanGandaTable">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Mata Pelajaran</th>
+                                            <th>Tingkat Kesulitan</th>
+                                            <th>Pertanyaan</th>
+                                            <th>Poin</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pilihanGandaTableBody">
+                                        <!-- Data akan dimuat via JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="pagination" id="pilihanGandaPagination">
+                                <!-- Pagination akan di-generate via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Essay Tab -->
+                    <div id="essayTab" class="tab-content">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Soal Essay</h2>
+                                <div class="table-actions">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchEssay" placeholder="Cari soal...">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="showAddSoalModal('essay')">
+                                        <i class="fas fa-plus"></i> Tambah Soal
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table id="essayTable">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Mata Pelajaran</th>
+                                            <th>Tingkat Kesulitan</th>
+                                            <th>Pertanyaan</th>
+                                            <th>Poin</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="essayTableBody">
+                                        <!-- Data akan dimuat via JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="pagination" id="essayPagination">
+                                <!-- Pagination akan di-generate via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Tambah/Edit Soal -->
+    <div id="soalModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalSoalTitle">Tambah Soal Baru</h3>
+                <button class="modal-close" onclick="closeSoalModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="soalForm">
+                    <input type="hidden" id="soalId">
+                    <input type="hidden" id="soalJenis">
+                    
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label for="soalMapel">Mata Pelajaran</label>
+                            <select id="soalMapel" required>
+                                <option value="">Pilih Mata Pelajaran</option>
+                                <option value="Matematika">Matematika</option>
+                                <option value="Fisika">Fisika</option>
+                                <option value="Kimia">Kimia</option>
+                                <option value="Biologi">Biologi</option>
+                                <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                                <option value="Bahasa Inggris">Bahasa Inggris</option>
+                                <option value="Sejarah">Sejarah</option>
+                            </select>
+                        </div>
+                        <div class="form-group-full">
+                            <label for="soalTingkat">Tingkat Kesulitan</label>
+                            <select id="soalTingkat" required>
+                                <option value="mudah">Mudah</option>
+                                <option value="sedang" selected>Sedang</option>
+                                <option value="sulit">Sulit</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-full">
+                        <label for="soalPertanyaan">Pertanyaan</label>
+                        <textarea id="soalPertanyaan" rows="3" required></textarea>
+                    </div>
+                    
+                    <!-- Pilihan Ganda Section -->
+                    <div id="pilihanGandaSection">
+                        <div class="form-group-full">
+                            <label>Pilihan Jawaban</label>
+                            <div class="pilihan-container">
+                                <div class="pilihan-item">
+                                    <span class="pilihan-label">A.</span>
+                                    <input type="text" id="pilihanA" class="pilihan-input" placeholder="Jawaban A" required>
+                                    <input type="radio" name="jawabanBenar" value="0" id="jawabanA" class="jawaban-radio">
+                                    <label for="jawabanA" class="jawaban-label">Benar</label>
+                                </div>
+                                <div class="pilihan-item">
+                                    <span class="pilihan-label">B.</span>
+                                    <input type="text" id="pilihanB" class="pilihan-input" placeholder="Jawaban B" required>
+                                    <input type="radio" name="jawabanBenar" value="1" id="jawabanB" class="jawaban-radio">
+                                    <label for="jawabanB" class="jawaban-label">Benar</label>
+                                </div>
+                                <div class="pilihan-item">
+                                    <span class="pilihan-label">C.</span>
+                                    <input type="text" id="pilihanC" class="pilihan-input" placeholder="Jawaban C" required>
+                                    <input type="radio" name="jawabanBenar" value="2" id="jawabanC" class="jawaban-radio">
+                                    <label for="jawabanC" class="jawaban-label">Benar</label>
+                                </div>
+                                <div class="pilihan-item">
+                                    <span class="pilihan-label">D.</span>
+                                    <input type="text" id="pilihanD" class="pilihan-input" placeholder="Jawaban D" required>
+                                    <input type="radio" name="jawabanBenar" value="3" id="jawabanD" class="jawaban-radio">
+                                    <label for="jawabanD" class="jawaban-label">Benar</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Essay Section -->
+                    <div id="essaySection" style="display: none;">
+                        <div class="form-group-full">
+                            <label for="jawabanEssay">Jawaban Model (Opsional)</label>
+                            <textarea id="jawabanEssay" rows="3" placeholder="Jawaban model untuk essay (bisa dikosongkan)"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label for="soalPoin">Poin</label>
+                            <input type="number" id="soalPoin" min="1" max="100" value="10" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeSoalModal()">Batal</button>
+                <button class="btn btn-primary" onclick="saveSoal()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Preview Soal -->
+    <div id="previewModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Preview Soal</h3>
+                <button class="modal-close" onclick="closePreviewModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="previewContent">
+                    <!-- Preview akan diisi via JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePreviewModal()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/crud.js"></script>
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+            
+            // Load data for the selected tab
+            if (tabName === 'pilihanGanda') {
+                loadPilihanGandaData();
+            } else if (tabName === 'essay') {
+                loadEssayData();
+            }
+        }
+        
+        // Soal CRUD functionality
+        let currentSoalPage = 1;
+        const soalItemsPerPage = 10;
+        let currentSoalData = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPilihanGandaData();
+            loadEssayData();
+            
+            // Setup search functionality
+            if (document.getElementById('searchPilihanGanda')) {
+                document.getElementById('searchPilihanGanda').addEventListener('input', function(e) {
+                    filterPilihanGandaTable(e.target.value);
+                });
+            }
+            
+            if (document.getElementById('searchEssay')) {
+                document.getElementById('searchEssay').addEventListener('input', function(e) {
+                    filterEssayTable(e.target.value);
+                });
+            }
+        });
+        
+        // Pilihan Ganda Functions
+        function loadPilihanGandaData() {
+            currentSoalData = soalCRUD.getAll().filter(soal => soal.jenis === 'pilihan_ganda');
+            renderPilihanGandaTable(currentSoalPage);
+            setupPilihanGandaPagination(currentSoalData.length);
+        }
+        
+        function renderPilihanGandaTable(page) {
+            const tbody = document.getElementById('pilihanGandaTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            const startIndex = (page - 1) * soalItemsPerPage;
+            const endIndex = startIndex + soalItemsPerPage;
+            const pageData = currentSoalData.slice(startIndex, endIndex);
+            
+            pageData.forEach((soal, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${startIndex + index + 1}</td>
+                    <td>${soal.mapel}</td>
+                    <td>
+                        <span class="badge badge-${getTingkatBadgeClass(soal.tingkat_kesulitan)}">
+                            ${soal.tingkat_kesulitan.charAt(0).toUpperCase() + soal.tingkat_kesulitan.slice(1)}
+                        </span>
+                    </td>
+                    <td>${soal.pertanyaan.substring(0, 100)}${soal.pertanyaan.length > 100 ? '...' : ''}</td>
+                    <td>${soal.poin}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon btn-edit" onclick="editSoal(${soal.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteSoal(${soal.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="btn-icon btn-preview" onclick="previewSoal(${soal.id})" title="Preview">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            if (pageData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-question-circle" style="font-size: 3rem; color: #ddd; margin-bottom: 15px; display: block;"></i>
+                            <p>Tidak ada soal pilihan ganda</p>
+                            <button class="btn btn-primary" onclick="showAddSoalModal('pilihan_ganda')" style="margin-top: 10px;">
+                                <i class="fas fa-plus"></i> Tambah Soal Pertama
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        function setupPilihanGandaPagination(totalItems) {
+            const pagination = document.getElementById('pilihanGandaPagination');
+            if (!pagination) return;
+            
+            pagination.innerHTML = '';
+            
+            const totalPages = Math.ceil(totalItems / soalItemsPerPage);
+            
+            // Previous button
+            const prevButton = document.createElement('button');
+            prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevButton.disabled = currentSoalPage === 1;
+            prevButton.addEventListener('click', () => {
+                if (currentSoalPage > 1) {
+                    currentSoalPage--;
+                    renderPilihanGandaTable(currentSoalPage);
+                    setupPilihanGandaPagination(totalItems);
+                }
+            });
+            pagination.appendChild(prevButton);
+            
+            // Page numbers
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentSoalPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.textContent = i;
+                pageButton.classList.toggle('active', i === currentSoalPage);
+                pageButton.addEventListener('click', () => {
+                    currentSoalPage = i;
+                    renderPilihanGandaTable(currentSoalPage);
+                    setupPilihanGandaPagination(totalItems);
+                });
+                pagination.appendChild(pageButton);
+            }
+            
+            // Next button
+            const nextButton = document.createElement('button');
+            nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextButton.disabled = currentSoalPage === totalPages;
+            nextButton.addEventListener('click', () => {
+                if (currentSoalPage < totalPages) {
+                    currentSoalPage++;
+                    renderPilihanGandaTable(currentSoalPage);
+                    setupPilihanGandaPagination(totalItems);
+                }
+            });
+            pagination.appendChild(nextButton);
+        }
+        
+        function filterPilihanGandaTable(searchTerm) {
+            const filteredData = soalCRUD.getAll().filter(soal => 
+                soal.jenis === 'pilihan_ganda' && 
+                Object.values(soal).some(value => 
+                    String(value).toLowerCase().includes(searchTerm.toLowerCase())
+                )
+            );
+            
+            currentSoalData = filteredData;
+            currentSoalPage = 1;
+            renderPilihanGandaTable(currentSoalPage);
+            setupPilihanGandaPagination(filteredData.length);
+        }
+        
+        // Essay Functions
+        let currentEssayPage = 1;
+        
+        function loadEssayData() {
+            const essayData = soalCRUD.getAll().filter(soal => soal.jenis === 'essay');
+            renderEssayTable(currentEssayPage, essayData);
+            setupEssayPagination(essayData.length);
+        }
+        
+        function renderEssayTable(page, data) {
+            const tbody = document.getElementById('essayTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            const startIndex = (page - 1) * soalItemsPerPage;
+            const endIndex = startIndex + soalItemsPerPage;
+            const pageData = data.slice(startIndex, endIndex);
+            
+            pageData.forEach((soal, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${startIndex + index + 1}</td>
+                    <td>${soal.mapel}</td>
+                    <td>
+                        <span class="badge badge-${getTingkatBadgeClass(soal.tingkat_kesulitan)}">
+                            ${soal.tingkat_kesulitan.charAt(0).toUpperCase() + soal.tingkat_kesulitan.slice(1)}
+                        </span>
+                    </td>
+                    <td>${soal.pertanyaan.substring(0, 100)}${soal.pertanyaan.length > 100 ? '...' : ''}</td>
+                    <td>${soal.poin}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon btn-edit" onclick="editSoal(${soal.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteSoal(${soal.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="btn-icon btn-preview" onclick="previewSoal(${soal.id})" title="Preview">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            if (pageData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-pen" style="font-size: 3rem; color: #ddd; margin-bottom: 15px; display: block;"></i>
+                            <p>Tidak ada soal essay</p>
+                            <button class="btn btn-primary" onclick="showAddSoalModal('essay')" style="margin-top: 10px;">
+                                <i class="fas fa-plus"></i> Tambah Soal Pertama
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        function setupEssayPagination(totalItems) {
+            const pagination = document.getElementById('essayPagination');
+            if (!pagination) return;
+            
+            pagination.innerHTML = '';
+            
+            const totalPages = Math.ceil(totalItems / soalItemsPerPage);
+            
+            // Previous button
+            const prevButton = document.createElement('button');
+            prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevButton.disabled = currentEssayPage === 1;
+            prevButton.addEventListener('click', () => {
+                if (currentEssayPage > 1) {
+                    currentEssayPage--;
+                    const essayData = soalCRUD.getAll().filter(soal => soal.jenis === 'essay');
+                    renderEssayTable(currentEssayPage, essayData);
+                    setupEssayPagination(totalItems);
+                }
+            });
+            pagination.appendChild(prevButton);
+            
+            // Page numbers
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentEssayPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.textContent = i;
+                pageButton.classList.toggle('active', i === currentEssayPage);
+                pageButton.addEventListener('click', () => {
+                    currentEssayPage = i;
+                    const essayData = soalCRUD.getAll().filter(soal => soal.jenis === 'essay');
+                    renderEssayTable(currentEssayPage, essayData);
+                    setupEssayPagination(totalItems);
+                });
+                pagination.appendChild(pageButton);
+            }
+            
+            // Next button
+            const nextButton = document.createElement('button');
+            nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextButton.disabled = currentEssayPage === totalPages;
+            nextButton.addEventListener('click', () => {
+                if (currentEssayPage < totalPages) {
+                    currentEssayPage++;
+                    const essayData = soalCRUD.getAll().filter(soal => soal.jenis === 'essay');
+                    renderEssayTable(currentEssayPage, essayData);
+                    setupEssayPagination(totalItems);
+                }
+            });
+            pagination.appendChild(nextButton);
+        }
+        
+        function filterEssayTable(searchTerm) {
+            const filteredData = soalCRUD.getAll().filter(soal => 
+                soal.jenis === 'essay' && 
+                Object.values(soal).some(value => 
+                    String(value).toLowerCase().includes(searchTerm.toLowerCase())
+                )
+            );
+            
+            currentEssayPage = 1;
+            renderEssayTable(currentEssayPage, filteredData);
+            setupEssayPagination(filteredData.length);
+        }
+        
+        // Helper Functions
+        function getTingkatBadgeClass(tingkat) {
+            switch(tingkat) {
+                case 'mudah': return 'success';
+                case 'sedang': return 'warning';
+                case 'sulit': return 'danger';
+                default: return 'secondary';
+            }
+        }
+        
+        // Modal Functions
+        function showAddSoalModal(jenis) {
+            document.getElementById('modalSoalTitle').textContent = `Tambah Soal ${jenis === 'pilihan_ganda' ? 'Pilihan Ganda' : 'Essay'} Baru`;
+            document.getElementById('soalForm').reset();
+            document.getElementById('soalId').value = '';
+            document.getElementById('soalJenis').value = jenis;
+            
+            // Show/hide sections based on jenis
+            if (jenis === 'pilihan_ganda') {
+                document.getElementById('pilihanGandaSection').style.display = 'block';
+                document.getElementById('essaySection').style.display = 'none';
+                // Reset radio buttons
+                document.querySelectorAll('.jawaban-radio').forEach(radio => {
+                    radio.checked = false;
+                });
+                // Set first option as default
+                document.getElementById('jawabanA').checked = true;
+            } else {
+                document.getElementById('pilihanGandaSection').style.display = 'none';
+                document.getElementById('essaySection').style.display = 'block';
+            }
+            
+            document.getElementById('soalModal').classList.add('active');
+        }
+        
+        function editSoal(id) {
+            const soal = soalCRUD.getById(id);
+            if (!soal) return;
+            
+            document.getElementById('modalSoalTitle').textContent = `Edit Soal ${soal.jenis === 'pilihan_ganda' ? 'Pilihan Ganda' : 'Essay'}`;
+            document.getElementById('soalId').value = soal.id;
+            document.getElementById('soalJenis').value = soal.jenis;
+            document.getElementById('soalMapel').value = soal.mapel;
+            document.getElementById('soalTingkat').value = soal.tingkat_kesulitan;
+            document.getElementById('soalPertanyaan').value = soal.pertanyaan;
+            document.getElementById('soalPoin').value = soal.poin;
+            
+            // Show/hide sections based on jenis
+            if (soal.jenis === 'pilihan_ganda') {
+                document.getElementById('pilihanGandaSection').style.display = 'block';
+                document.getElementById('essaySection').style.display = 'none';
+                
+                // Set pilihan
+                document.getElementById('pilihanA').value = soal.pilihan[0] || '';
+                document.getElementById('pilihanB').value = soal.pilihan[1] || '';
+                document.getElementById('pilihanC').value = soal.pilihan[2] || '';
+                document.getElementById('pilihanD').value = soal.pilihan[3] || '';
+                
+                // Set jawaban benar
+                document.querySelectorAll('.jawaban-radio').forEach(radio => {
+                    radio.checked = parseInt(radio.value) === soal.jawaban_benar;
+                });
+            } else {
+                document.getElementById('pilihanGandaSection').style.display = 'none';
+                document.getElementById('essaySection').style.display = 'block';
+                document.getElementById('jawabanEssay').value = soal.jawaban_benar || '';
+            }
+            
+            document.getElementById('soalModal').classList.add('active');
+        }
+        
+        function closeSoalModal() {
+            document.getElementById('soalModal').classList.remove('active');
+        }
+        
+        function saveSoal() {
+            const jenis = document.getElementById('soalJenis').value;
+            const soalData = {
+                mapel: document.getElementById('soalMapel').value,
+                jenis: jenis,
+                tingkat_kesulitan: document.getElementById('soalTingkat').value,
+                pertanyaan: document.getElementById('soalPertanyaan').value,
+                poin: parseInt(document.getElementById('soalPoin').value) || 10
+            };
+            
+            if (jenis === 'pilihan_ganda') {
+                soalData.pilihan = [
+                    document.getElementById('pilihanA').value,
+                    document.getElementById('pilihanB').value,
+                    document.getElementById('pilihanC').value,
+                    document.getElementById('pilihanD').value
+                ];
+                
+                // Get selected correct answer
+                const selectedRadio = document.querySelector('input[name="jawabanBenar"]:checked');
+                soalData.jawaban_benar = selectedRadio ? parseInt(selectedRadio.value) : 0;
+            } else {
+                soalData.jawaban_benar = document.getElementById('jawabanEssay').value;
+            }
+            
+            const soalId = document.getElementById('soalId').value;
+            
+            if (soalId) {
+                // Update existing soal
+                soalCRUD.update(soalId, soalData);
+            } else {
+                // Add new soal
+                soalCRUD.create(soalData);
+            }
+            
+            closeSoalModal();
+            loadPilihanGandaData();
+            loadEssayData();
+        }
+        
+        function deleteSoal(id) {
+            showConfirmModal('Apakah Anda yakin ingin menghapus soal ini?', function() {
+                soalCRUD.delete(id);
+                loadPilihanGandaData();
+                loadEssayData();
+            });
+        }
+        
+        function previewSoal(id) {
+            const soal = soalCRUD.getById(id);
+            if (!soal) return;
+            
+            let previewHTML = `
+                <div class="soal-preview">
+                    <h4>Preview Soal</h4>
+                    <div class="preview-info">
+                        <p><strong>Mata Pelajaran:</strong> ${soal.mapel}</p>
+                        <p><strong>Tingkat Kesulitan:</strong> 
+                            <span class="badge badge-${getTingkatBadgeClass(soal.tingkat_kesulitan)}">
+                                ${soal.tingkat_kesulitan.charAt(0).toUpperCase() + soal.tingkat_kesulitan.slice(1)}
+                            </span>
+                        </p>
+                        <p><strong>Poin:</strong> ${soal.poin}</p>
+                    </div>
+                    
+                    <div class="preview-pertanyaan">
+                        <h5>Pertanyaan:</h5>
+                        <p>${soal.pertanyaan}</p>
+                    </div>
+            `;
+            
+            if (soal.jenis === 'pilihan_ganda') {
+                previewHTML += `
+                    <div class="preview-pilihan">
+                        <h5>Pilihan Jawaban:</h5>
+                        <ol type="A">
+                            ${soal.pilihan.map((pilihan, index) => `
+                                <li class="${index === soal.jawaban_benar ? 'jawaban-benar' : ''}">
+                                    ${pilihan}
+                                    ${index === soal.jawaban_benar ? ' <span class="badge badge-success">Jawaban Benar</span>' : ''}
+                                </li>
+                            `).join('')}
+                        </ol>
+                    </div>
+                `;
+            } else {
+                previewHTML += `
+                    <div class="preview-essay">
+                        <h5>Jawaban Model:</h5>
+                        <p>${soal.jawaban_benar || '<em>Tidak ada jawaban model</em>'}</p>
+                    </div>
+                `;
+            }
+            
+            previewHTML += `</div>`;
+            
+            document.getElementById('previewContent').innerHTML = previewHTML;
+            document.getElementById('previewModal').classList.add('active');
+        }
+        
+        function closePreviewModal() {
+            document.getElementById('previewModal').classList.remove('active');
+        }
+        
+        // CSS untuk soal
+        const style = document.createElement('style');
+        style.textContent = `
+            .pilihan-container {
+                margin-top: 10px;
+            }
+            
+            .pilihan-item {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+                gap: 10px;
+            }
+            
+            .pilihan-label {
+                font-weight: bold;
+                min-width: 20px;
+            }
+            
+            .pilihan-input {
+                flex: 1;
+                padding: 8px 12px;
+                border: 1px solid var(--border-color);
+                border-radius: var(--border-radius);
+            }
+            
+            .jawaban-radio {
+                display: none;
+            }
+            
+            .jawaban-label {
+                padding: 6px 12px;
+                background-color: var(--light-color);
+                border-radius: var(--border-radius);
+                cursor: pointer;
+                transition: var(--transition);
+                font-size: 0.85rem;
+            }
+            
+            .dark-mode .jawaban-label {
+                background-color: #34495e;
+            }
+            
+            .jawaban-radio:checked + .jawaban-label {
+                background-color: var(--success-color);
+                color: white;
+            }
+            
+            .btn-preview {
+                color: #3498db;
+                background-color: rgba(52, 152, 219, 0.1);
+            }
+            
+            .btn-preview:hover {
+                background-color: rgba(52, 152, 219, 0.2);
+            }
+            
+            .soal-preview {
+                padding: 20px;
+            }
+            
+            .preview-info {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+                margin-bottom: 20px;
+                padding-bottom: 20px;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .preview-pertanyaan, .preview-pilihan, .preview-essay {
+                margin-bottom: 20px;
+            }
+            
+            .preview-pertanyaan h5, .preview-pilihan h5, .preview-essay h5 {
+                margin-bottom: 10px;
+                color: var(--primary-color);
+            }
+            
+            .dark-mode .preview-pertanyaan h5, 
+            .dark-mode .preview-pilihan h5, 
+            .dark-mode .preview-essay h5 {
+                color: var(--dark-color);
+            }
+            
+            .preview-pilihan ol {
+                padding-left: 20px;
+            }
+            
+            .preview-pilihan li {
+                margin-bottom: 8px;
+                padding: 8px;
+                border-radius: 4px;
+            }
+            
+            .preview-pilihan li.jawaban-benar {
+                background-color: rgba(46, 204, 113, 0.1);
+                border-left: 3px solid var(--success-color);
+            }
+            
+            .preview-essay p {
+                padding: 15px;
+                background-color: var(--light-color);
+                border-radius: var(--border-radius);
+            }
+            
+            .dark-mode .preview-essay p {
+                background-color: #34495e;
+            }
+            
+            .badge-secondary {
+                background-color: rgba(149, 165, 166, 0.1);
+                color: #95a5a6;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

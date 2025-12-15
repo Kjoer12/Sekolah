@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrasi - Sekolah Modern</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="logo-text">
+                        <h2>Sekolah Modern</h2>
+                        <p>Sistem Manajemen</p>
+                    </div>
+                </div>
+                <button class="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span class="menu-text">Beranda</span>
+                </a>
+                <a href="siswa.html" class="menu-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span class="menu-text">Ruang Murid</span>
+                </a>
+                <a href="guru.html" class="menu-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span class="menu-text">Ruang Guru</span>
+                </a>
+                <a href="admin.html" class="menu-item active">
+                    <i class="fas fa-tasks"></i>
+                    <span class="menu-text">Administrasi</span>
+                </a>
+                <a href="absensi.html" class="menu-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span class="menu-text">Absensi</span>
+                </a>
+                <a href="mapel.html" class="menu-item">
+                    <i class="fas fa-book"></i>
+                    <span class="menu-text">Mata Pelajaran</span>
+                </a>
+                <a href="soal.html" class="menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span class="menu-text">Soal Siswa</span>
+                </a>
+                <a href="pengumuman.html" class="menu-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+                <a href="profil.html" class="menu-item">
+                    <i class="fas fa-user"></i>
+                    <span class="menu-text">Profil</span>
+                </a>
+                <a href="javascript:void(0)" class="menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="menu-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Administrasi</h1>
+                </div>
+                <div class="header-right">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <button class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="showTab('kelas')">
+                            <i class="fas fa-school"></i> Kelas
+                        </button>
+                        <button class="tab-btn" onclick="showTab('jadwal')">
+                            <i class="fas fa-calendar-alt"></i> Jadwal Pelajaran
+                        </button>
+                        <button class="tab-btn" onclick="showTab('ruang')">
+                            <i class="fas fa-door-open"></i> Ruang
+                        </button>
+                        <button class="tab-btn" onclick="showTab('inventaris')">
+                            <i class="fas fa-boxes"></i> Inventaris
+                        </button>
+                    </div>
+                    
+                    <!-- Kelas Tab -->
+                    <div id="kelasTab" class="tab-content active">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Manajemen Kelas</h2>
+                                <div class="table-actions">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchKelas" placeholder="Cari kelas...">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="showAddKelasModal()">
+                                        <i class="fas fa-plus"></i> Tambah Kelas
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table id="kelasTable">
+                                    <thead>
+                                        <tr>
+                                            <th data-sortable="true">No</th>
+                                            <th data-sortable="true">Nama Kelas</th>
+                                            <th data-sortable="true">Wali Kelas</th>
+                                            <th data-sortable="true">Jumlah Siswa</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kelasTableBody">
+                                        <!-- Data akan dimuat via JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="pagination" id="kelasPagination">
+                                <!-- Pagination akan di-generate via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Jadwal Tab -->
+                    <div id="jadwalTab" class="tab-content">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Jadwal Pelajaran</h2>
+                                <div class="table-actions">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchJadwal" placeholder="Cari jadwal...">
+                                    </div>
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-plus"></i> Tambah Jadwal
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Hari</th>
+                                            <th>Jam</th>
+                                            <th>Kelas</th>
+                                            <th>Mata Pelajaran</th>
+                                            <th>Guru</th>
+                                            <th>Ruang</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Senin</td>
+                                            <td>07:30 - 09:00</td>
+                                            <td>X IPA 1</td>
+                                            <td>Matematika</td>
+                                            <td>Dr. Rina Wijaya, M.Pd</td>
+                                            <td>Ruang 101</td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Senin</td>
+                                            <td>09:15 - 10:45</td>
+                                            <td>X IPA 1</td>
+                                            <td>Fisika</td>
+                                            <td>Drs. Agus Setiawan</td>
+                                            <td>Lab. Fisika</td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Selasa</td>
+                                            <td>07:30 - 09:00</td>
+                                            <td>X IPA 1</td>
+                                            <td>Kimia</td>
+                                            <td>Dra. Sri Mulyani</td>
+                                            <td>Lab. Kimia</td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Ruang Tab -->
+                    <div id="ruangTab" class="tab-content">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Manajemen Ruang</h2>
+                                <div class="table-actions">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchRuang" placeholder="Cari ruang...">
+                                    </div>
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-plus"></i> Tambah Ruang
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Kode Ruang</th>
+                                            <th>Nama Ruang</th>
+                                            <th>Jenis</th>
+                                            <th>Kapasitas</th>
+                                            <th>Status</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>101</td>
+                                            <td>Kelas X IPA 1</td>
+                                            <td>Kelas</td>
+                                            <td>35</td>
+                                            <td><span class="badge badge-success">Tersedia</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>LAB-FIS</td>
+                                            <td>Laboratorium Fisika</td>
+                                            <td>Laboratorium</td>
+                                            <td>30</td>
+                                            <td><span class="badge badge-success">Tersedia</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>AULA</td>
+                                            <td>Aula Utama</td>
+                                            <td>Aula</td>
+                                            <td>200</td>
+                                            <td><span class="badge badge-warning">Dipinjam</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Inventaris Tab -->
+                    <div id="inventarisTab" class="tab-content">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Manajemen Inventaris</h2>
+                                <div class="table-actions">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchInventaris" placeholder="Cari inventaris...">
+                                    </div>
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-plus"></i> Tambah Barang
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Kode Barang</th>
+                                            <th>Nama Barang</th>
+                                            <th>Jenis</th>
+                                            <th>Jumlah</th>
+                                            <th>Lokasi</th>
+                                            <th>Kondisi</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>PROJ-001</td>
+                                            <td>Proyektor Epson</td>
+                                            <td>Elektronik</td>
+                                            <td>15</td>
+                                            <td>Gudang 1</td>
+                                            <td><span class="badge badge-success">Baik</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>KUR-001</td>
+                                            <td>Kursi Siswa</td>
+                                            <td>Mebel</td>
+                                            <td>150</td>
+                                            <td>Gudang 2</td>
+                                            <td><span class="badge badge-warning">Rusak Ringan</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>BUK-001</td>
+                                            <td>Buku Paket Matematika</td>
+                                            <td>Buku</td>
+                                            <td>50</td>
+                                            <td>Perpustakaan</td>
+                                            <td><span class="badge badge-success">Baik</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Tambah/Edit Kelas -->
+    <div id="kelasModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalKelasTitle">Tambah Kelas Baru</h3>
+                <button class="modal-close" onclick="closeKelasModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="kelasForm">
+                    <input type="hidden" id="kelasId">
+                    
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label for="kelasNama">Nama Kelas</label>
+                            <input type="text" id="kelasNama" required>
+                        </div>
+                        <div class="form-group-full">
+                            <label for="kelasWali">Wali Kelas</label>
+                            <select id="kelasWali" required>
+                                <option value="">Pilih Wali Kelas</option>
+                                <option value="Dr. Rina Wijaya, M.Pd">Dr. Rina Wijaya, M.Pd</option>
+                                <option value="Drs. Agus Setiawan">Drs. Agus Setiawan</option>
+                                <option value="Dra. Sri Mulyani">Dra. Sri Mulyani</option>
+                                <option value="Siti Aminah, M.Si">Siti Aminah, M.Si</option>
+                                <option value="Drs. Budi Santoso">Drs. Budi Santoso</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-full">
+                        <label for="kelasJumlahSiswa">Jumlah Siswa</label>
+                        <input type="number" id="kelasJumlahSiswa" min="0" max="50" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeKelasModal()">Batal</button>
+                <button class="btn btn-primary" onclick="saveKelas()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/crud.js"></script>
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+            
+            // Load data for the selected tab
+            if (tabName === 'kelas') {
+                loadKelasData();
+            }
+        }
+        
+        // Kelas CRUD functionality
+        let currentKelasPage = 1;
+        const kelasItemsPerPage = 10;
+        let currentKelasData = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadKelasData();
+            
+            // Setup search functionality for kelas
+            if (document.getElementById('searchKelas')) {
+                document.getElementById('searchKelas').addEventListener('input', function(e) {
+                    filterKelasTable(e.target.value);
+                });
+            }
+        });
+        
+        function loadKelasData() {
+            currentKelasData = kelasCRUD.getAll();
+            renderKelasTable(currentKelasPage);
+            setupKelasPagination(currentKelasData.length);
+        }
+        
+        function renderKelasTable(page) {
+            const tbody = document.getElementById('kelasTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            const startIndex = (page - 1) * kelasItemsPerPage;
+            const endIndex = startIndex + kelasItemsPerPage;
+            const pageData = currentKelasData.slice(startIndex, endIndex);
+            
+            pageData.forEach((kelas, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${startIndex + index + 1}</td>
+                    <td>${kelas.nama}</td>
+                    <td>${kelas.wali_kelas}</td>
+                    <td>${kelas.jumlah_siswa}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon btn-edit" onclick="editKelas(${kelas.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteKelas(${kelas.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            if (pageData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-school" style="font-size: 3rem; color: #ddd; margin-bottom: 15px; display: block;"></i>
+                            <p>Tidak ada data kelas</p>
+                            <button class="btn btn-primary" onclick="showAddKelasModal()" style="margin-top: 10px;">
+                                <i class="fas fa-plus"></i> Tambah Kelas Pertama
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        function setupKelasPagination(totalItems) {
+            const pagination = document.getElementById('kelasPagination');
+            if (!pagination) return;
+            
+            pagination.innerHTML = '';
+            
+            const totalPages = Math.ceil(totalItems / kelasItemsPerPage);
+            
+            // Previous button
+            const prevButton = document.createElement('button');
+            prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevButton.disabled = currentKelasPage === 1;
+            prevButton.addEventListener('click', () => {
+                if (currentKelasPage > 1) {
+                    currentKelasPage--;
+                    renderKelasTable(currentKelasPage);
+                    setupKelasPagination(totalItems);
+                }
+            });
+            pagination.appendChild(prevButton);
+            
+            // Page numbers
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentKelasPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.textContent = i;
+                pageButton.classList.toggle('active', i === currentKelasPage);
+                pageButton.addEventListener('click', () => {
+                    currentKelasPage = i;
+                    renderKelasTable(currentKelasPage);
+                    setupKelasPagination(totalItems);
+                });
+                pagination.appendChild(pageButton);
+            }
+            
+            // Next button
+            const nextButton = document.createElement('button');
+            nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextButton.disabled = currentKelasPage === totalPages;
+            nextButton.addEventListener('click', () => {
+                if (currentKelasPage < totalPages) {
+                    currentKelasPage++;
+                    renderKelasTable(currentKelasPage);
+                    setupKelasPagination(totalItems);
+                }
+            });
+            pagination.appendChild(nextButton);
+        }
+        
+        function filterKelasTable(searchTerm) {
+            const filteredData = kelasCRUD.getAll().filter(kelas => {
+                return Object.values(kelas).some(value => 
+                    String(value).toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            });
+            
+            currentKelasData = filteredData;
+            currentKelasPage = 1;
+            renderKelasTable(currentKelasPage);
+            setupKelasPagination(filteredData.length);
+        }
+        
+        function showAddKelasModal() {
+            document.getElementById('modalKelasTitle').textContent = 'Tambah Kelas Baru';
+            document.getElementById('kelasForm').reset();
+            document.getElementById('kelasId').value = '';
+            document.getElementById('kelasModal').classList.add('active');
+        }
+        
+        function editKelas(id) {
+            const kelas = kelasCRUD.getById(id);
+            if (!kelas) return;
+            
+            document.getElementById('modalKelasTitle').textContent = 'Edit Data Kelas';
+            document.getElementById('kelasId').value = kelas.id;
+            document.getElementById('kelasNama').value = kelas.nama;
+            document.getElementById('kelasWali').value = kelas.wali_kelas;
+            document.getElementById('kelasJumlahSiswa').value = kelas.jumlah_siswa;
+            
+            document.getElementById('kelasModal').classList.add('active');
+        }
+        
+        function closeKelasModal() {
+            document.getElementById('kelasModal').classList.remove('active');
+        }
+        
+        function saveKelas() {
+            const kelasData = {
+                nama: document.getElementById('kelasNama').value,
+                wali_kelas: document.getElementById('kelasWali').value,
+                jumlah_siswa: parseInt(document.getElementById('kelasJumlahSiswa').value) || 0
+            };
+            
+            const kelasId = document.getElementById('kelasId').value;
+            
+            if (kelasId) {
+                // Update existing kelas
+                kelasCRUD.update(kelasId, kelasData);
+            } else {
+                // Add new kelas
+                kelasCRUD.create(kelasData);
+            }
+            
+            closeKelasModal();
+            loadKelasData();
+        }
+        
+        function deleteKelas(id) {
+            showConfirmModal('Apakah Anda yakin ingin menghapus data kelas ini?', function() {
+                kelasCRUD.delete(id);
+                loadKelasData();
+            });
+        }
+        
+        // CSS untuk tabs
+        const style = document.createElement('style');
+        style.textContent = `
+            .tabs-container {
+                margin-bottom: 30px;
+            }
+            
+            .tabs {
+                display: flex;
+                border-bottom: 1px solid var(--border-color);
+                margin-bottom: 20px;
+                overflow-x: auto;
+            }
+            
+            .tab-btn {
+                padding: 12px 20px;
+                background: none;
+                border: none;
+                border-bottom: 3px solid transparent;
+                font-family: 'Poppins', sans-serif;
+                font-size: 0.95rem;
+                color: var(--gray-color);
+                cursor: pointer;
+                transition: var(--transition);
+                white-space: nowrap;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            
+            .tab-btn:hover {
+                color: var(--primary-color);
+            }
+            
+            .tab-btn.active {
+                color: var(--secondary-color);
+                border-bottom-color: var(--secondary-color);
+                font-weight: 500;
+            }
+            
+            .tab-content {
+                display: none;
+            }
+            
+            .tab-content.active {
+                display: block;
+            }
+            
+            .badge {
+                padding: 4px 8px;
+                border-radius: 12px;
+                font-size: 0.75rem;
+                font-weight: 500;
+            }
+            
+            .badge-success {
+                background-color: rgba(46, 204, 113, 0.1);
+                color: #27ae60;
+            }
+            
+            .badge-warning {
+                background-color: rgba(243, 156, 18, 0.1);
+                color: #f39c12;
+            }
+            
+            .badge-danger {
+                background-color: rgba(231, 76, 60, 0.1);
+                color: #e74c3c;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

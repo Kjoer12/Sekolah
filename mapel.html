@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mata Pelajaran - Sekolah Modern</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="logo-text">
+                        <h2>Sekolah Modern</h2>
+                        <p>Sistem Manajemen</p>
+                    </div>
+                </div>
+                <button class="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span class="menu-text">Beranda</span>
+                </a>
+                <a href="siswa.html" class="menu-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span class="menu-text">Ruang Murid</span>
+                </a>
+                <a href="guru.html" class="menu-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span class="menu-text">Ruang Guru</span>
+                </a>
+                <a href="admin.html" class="menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span class="menu-text">Administrasi</span>
+                </a>
+                <a href="absensi.html" class="menu-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span class="menu-text">Absensi</span>
+                </a>
+                <a href="mapel.html" class="menu-item active">
+                    <i class="fas fa-book"></i>
+                    <span class="menu-text">Mata Pelajaran</span>
+                </a>
+                <a href="soal.html" class="menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span class="menu-text">Soal Siswa</span>
+                </a>
+                <a href="pengumuman.html" class="menu-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+                <a href="profil.html" class="menu-item">
+                    <i class="fas fa-user"></i>
+                    <span class="menu-text">Profil</span>
+                </a>
+                <a href="javascript:void(0)" class="menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="menu-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Mata Pelajaran</h1>
+                </div>
+                <div class="header-right">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <button class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="showTab('daftar')">
+                            <i class="fas fa-list"></i> Daftar Mata Pelajaran
+                        </button>
+                        <button class="tab-btn" onclick="showTab('modul')">
+                            <i class="fas fa-file-alt"></i> Modul Pembelajaran
+                        </button>
+                    </div>
+                    
+                    <!-- Daftar Mapel Tab -->
+                    <div id="daftarTab" class="tab-content active">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Daftar Mata Pelajaran</h2>
+                                <div class="table-actions">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchMapel" placeholder="Cari mata pelajaran...">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="showAddMapelModal()">
+                                        <i class="fas fa-plus"></i> Tambah Mata Pelajaran
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table id="mapelTable">
+                                    <thead>
+                                        <tr>
+                                            <th data-sortable="true">No</th>
+                                            <th data-sortable="true">Kode</th>
+                                            <th data-sortable="true">Nama</th>
+                                            <th data-sortable="true">Kelas</th>
+                                            <th data-sortable="true">Guru Pengajar</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="mapelTableBody">
+                                        <!-- Data akan dimuat via JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="pagination" id="mapelPagination">
+                                <!-- Pagination akan di-generate via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Modul Tab -->
+                    <div id="modulTab" class="tab-content">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Modul Pembelajaran</h2>
+                                <div class="table-actions">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchModul" placeholder="Cari modul...">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="showUploadModulModal()">
+                                        <i class="fas fa-upload"></i> Upload Modul
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Judul Modul</th>
+                                            <th>Mata Pelajaran</th>
+                                            <th>Kelas</th>
+                                            <th>Ukuran</th>
+                                            <th>Tanggal Upload</th>
+                                            <th>Download</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Aljabar Linear - Bab 1</td>
+                                            <td>Matematika</td>
+                                            <td>X IPA 1, X IPA 2</td>
+                                            <td>2.4 MB</td>
+                                            <td>2024-10-01</td>
+                                            <td>
+                                                <button class="btn btn-small btn-primary">
+                                                    <i class="fas fa-download"></i> Download
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Hukum Newton - Materi Lengkap</td>
+                                            <td>Fisika</td>
+                                            <td>X IPA 1, X IPA 2</td>
+                                            <td>3.1 MB</td>
+                                            <td>2024-10-02</td>
+                                            <td>
+                                                <button class="btn btn-small btn-primary">
+                                                    <i class="fas fa-download"></i> Download
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Struktur Atom - Presentasi</td>
+                                            <td>Kimia</td>
+                                            <td>X IPA 1, X IPA 2</td>
+                                            <td>5.2 MB</td>
+                                            <td>2024-10-03</td>
+                                            <td>
+                                                <button class="btn btn-small btn-primary">
+                                                    <i class="fas fa-download"></i> Download
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-icon btn-edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Tambah/Edit Mapel -->
+    <div id="mapelModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalMapelTitle">Tambah Mata Pelajaran Baru</h3>
+                <button class="modal-close" onclick="closeMapelModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="mapelForm">
+                    <input type="hidden" id="mapelId">
+                    
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label for="mapelKode">Kode Mata Pelajaran</label>
+                            <input type="text" id="mapelKode" required>
+                        </div>
+                        <div class="form-group-full">
+                            <label for="mapelNama">Nama Mata Pelajaran</label>
+                            <input type="text" id="mapelNama" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label for="mapelKelas">Kelas</label>
+                            <select id="mapelKelas" multiple required>
+                                <option value="X IPA 1">X IPA 1</option>
+                                <option value="X IPA 2">X IPA 2</option>
+                                <option value="X IPS 1">X IPS 1</option>
+                                <option value="XI IPA 1">XI IPA 1</option>
+                                <option value="XI IPS 1">XI IPS 1</option>
+                                <option value="XII IPA 1">XII IPA 1</option>
+                                <option value="XII IPS 1">XII IPS 1</option>
+                            </select>
+                        </div>
+                        <div class="form-group-full">
+                            <label for="mapelGuru">Guru Pengajar</label>
+                            <select id="mapelGuru" required>
+                                <option value="">Pilih Guru</option>
+                                <option value="Dr. Rina Wijaya, M.Pd">Dr. Rina Wijaya, M.Pd</option>
+                                <option value="Drs. Agus Setiawan">Drs. Agus Setiawan</option>
+                                <option value="Dra. Sri Mulyani">Dra. Sri Mulyani</option>
+                                <option value="Siti Aminah, M.Si">Siti Aminah, M.Si</option>
+                                <option value="Drs. Budi Santoso">Drs. Budi Santoso</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeMapelModal()">Batal</button>
+                <button class="btn btn-primary" onclick="saveMapel()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Upload Modul -->
+    <div id="uploadModulModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Upload Modul Pembelajaran</h3>
+                <button class="modal-close" onclick="closeUploadModulModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="uploadModulForm">
+                    <div class="form-group-full">
+                        <label for="modulJudul">Judul Modul</label>
+                        <input type="text" id="modulJudul" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label for="modulMapel">Mata Pelajaran</label>
+                            <select id="modulMapel" required>
+                                <option value="">Pilih Mata Pelajaran</option>
+                                <option value="Matematika">Matematika</option>
+                                <option value="Fisika">Fisika</option>
+                                <option value="Kimia">Kimia</option>
+                                <option value="Biologi">Biologi</option>
+                                <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                                <option value="Bahasa Inggris">Bahasa Inggris</option>
+                            </select>
+                        </div>
+                        <div class="form-group-full">
+                            <label for="modulKelas">Kelas</label>
+                            <select id="modulKelas" multiple required>
+                                <option value="X IPA 1">X IPA 1</option>
+                                <option value="X IPA 2">X IPA 2</option>
+                                <option value="X IPS 1">X IPS 1</option>
+                                <option value="XI IPA 1">XI IPA 1</option>
+                                <option value="XI IPS 1">XI IPS 1</option>
+                                <option value="XII IPA 1">XII IPA 1</option>
+                                <option value="XII IPS 1">XII IPS 1</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-full">
+                        <label for="modulFile">File Modul</label>
+                        <div class="file-upload">
+                            <input type="file" id="modulFile" accept=".pdf,.doc,.docx,.ppt,.pptx" required>
+                            <label for="modulFile" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Pilih file modul (PDF, DOC, PPT)</span>
+                            </label>
+                            <div id="modulFileName" class="file-name"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-full">
+                        <label for="modulDeskripsi">Deskripsi</label>
+                        <textarea id="modulDeskripsi" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeUploadModulModal()">Batal</button>
+                <button class="btn btn-primary" onclick="uploadModul()">Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/crud.js"></script>
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+            
+            // Load data for the selected tab
+            if (tabName === 'daftar') {
+                loadMapelData();
+            }
+        }
+        
+        // Mapel CRUD functionality
+        let currentMapelPage = 1;
+        const mapelItemsPerPage = 10;
+        let currentMapelData = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMapelData();
+            
+            // Setup search functionality for mapel
+            if (document.getElementById('searchMapel')) {
+                document.getElementById('searchMapel').addEventListener('input', function(e) {
+                    filterMapelTable(e.target.value);
+                });
+            }
+            
+            // File upload functionality
+            const fileInput = document.getElementById('modulFile');
+            if (fileInput) {
+                fileInput.addEventListener('change', function() {
+                    const fileName = this.files[0] ? this.files[0].name : 'Belum ada file dipilih';
+                    document.getElementById('modulFileName').textContent = fileName;
+                });
+            }
+        });
+        
+        function loadMapelData() {
+            currentMapelData = mapelCRUD.getAll();
+            renderMapelTable(currentMapelPage);
+            setupMapelPagination(currentMapelData.length);
+        }
+        
+        function renderMapelTable(page) {
+            const tbody = document.getElementById('mapelTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            const startIndex = (page - 1) * mapelItemsPerPage;
+            const endIndex = startIndex + mapelItemsPerPage;
+            const pageData = currentMapelData.slice(startIndex, endIndex);
+            
+            pageData.forEach((mapel, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${startIndex + index + 1}</td>
+                    <td>${mapel.kode}</td>
+                    <td>${mapel.nama}</td>
+                    <td>${mapel.kelas}</td>
+                    <td>${mapel.guru}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon btn-edit" onclick="editMapel(${mapel.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteMapel(${mapel.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            if (pageData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-book" style="font-size: 3rem; color: #ddd; margin-bottom: 15px; display: block;"></i>
+                            <p>Tidak ada data mata pelajaran</p>
+                            <button class="btn btn-primary" onclick="showAddMapelModal()" style="margin-top: 10px;">
+                                <i class="fas fa-plus"></i> Tambah Mata Pelajaran Pertama
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        function setupMapelPagination(totalItems) {
+            const pagination = document.getElementById('mapelPagination');
+            if (!pagination) return;
+            
+            pagination.innerHTML = '';
+            
+            const totalPages = Math.ceil(totalItems / mapelItemsPerPage);
+            
+            // Previous button
+            const prevButton = document.createElement('button');
+            prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevButton.disabled = currentMapelPage === 1;
+            prevButton.addEventListener('click', () => {
+                if (currentMapelPage > 1) {
+                    currentMapelPage--;
+                    renderMapelTable(currentMapelPage);
+                    setupMapelPagination(totalItems);
+                }
+            });
+            pagination.appendChild(prevButton);
+            
+            // Page numbers
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentMapelPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.textContent = i;
+                pageButton.classList.toggle('active', i === currentMapelPage);
+                pageButton.addEventListener('click', () => {
+                    currentMapelPage = i;
+                    renderMapelTable(currentMapelPage);
+                    setupMapelPagination(totalItems);
+                });
+                pagination.appendChild(pageButton);
+            }
+            
+            // Next button
+            const nextButton = document.createElement('button');
+            nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextButton.disabled = currentMapelPage === totalPages;
+            nextButton.addEventListener('click', () => {
+                if (currentMapelPage < totalPages) {
+                    currentMapelPage++;
+                    renderMapelTable(currentMapelPage);
+                    setupMapelPagination(totalItems);
+                }
+            });
+            pagination.appendChild(nextButton);
+        }
+        
+        function filterMapelTable(searchTerm) {
+            const filteredData = mapelCRUD.getAll().filter(mapel => {
+                return Object.values(mapel).some(value => 
+                    String(value).toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            });
+            
+            currentMapelData = filteredData;
+            currentMapelPage = 1;
+            renderMapelTable(currentMapelPage);
+            setupMapelPagination(filteredData.length);
+        }
+        
+        function showAddMapelModal() {
+            document.getElementById('modalMapelTitle').textContent = 'Tambah Mata Pelajaran Baru';
+            document.getElementById('mapelForm').reset();
+            document.getElementById('mapelId').value = '';
+            
+            // Reset multiple select
+            const kelasSelect = document.getElementById('mapelKelas');
+            Array.from(kelasSelect.options).forEach(option => {
+                option.selected = false;
+            });
+            
+            document.getElementById('mapelModal').classList.add('active');
+        }
+        
+        function editMapel(id) {
+            const mapel = mapelCRUD.getById(id);
+            if (!mapel) return;
+            
+            document.getElementById('modalMapelTitle').textContent = 'Edit Data Mata Pelajaran';
+            document.getElementById('mapelId').value = mapel.id;
+            document.getElementById('mapelKode').value = mapel.kode;
+            document.getElementById('mapelNama').value = mapel.nama;
+            document.getElementById('mapelGuru').value = mapel.guru;
+            
+            // Set selected kelas
+            const kelasSelect = document.getElementById('mapelKelas');
+            const kelasArray = mapel.kelas.split(', ').map(k => k.trim());
+            Array.from(kelasSelect.options).forEach(option => {
+                option.selected = kelasArray.includes(option.value);
+            });
+            
+            document.getElementById('mapelModal').classList.add('active');
+        }
+        
+        function closeMapelModal() {
+            document.getElementById('mapelModal').classList.remove('active');
+        }
+        
+        function saveMapel() {
+            // Get selected kelas
+            const kelasSelect = document.getElementById('mapelKelas');
+            const selectedKelas = Array.from(kelasSelect.selectedOptions).map(option => option.value);
+            
+            const mapelData = {
+                kode: document.getElementById('mapelKode').value,
+                nama: document.getElementById('mapelNama').value,
+                kelas: selectedKelas.join(', '),
+                guru: document.getElementById('mapelGuru').value
+            };
+            
+            const mapelId = document.getElementById('mapelId').value;
+            
+            if (mapelId) {
+                // Update existing mapel
+                mapelCRUD.update(mapelId, mapelData);
+            } else {
+                // Add new mapel
+                mapelCRUD.create(mapelData);
+            }
+            
+            closeMapelModal();
+            loadMapelData();
+        }
+        
+        function deleteMapel(id) {
+            showConfirmModal('Apakah Anda yakin ingin menghapus data mata pelajaran ini?', function() {
+                mapelCRUD.delete(id);
+                loadMapelData();
+            });
+        }
+        
+        function showUploadModulModal() {
+            document.getElementById('uploadModulForm').reset();
+            document.getElementById('modulFileName').textContent = '';
+            document.getElementById('uploadModulModal').classList.add('active');
+        }
+        
+        function closeUploadModulModal() {
+            document.getElementById('uploadModulModal').classList.remove('active');
+        }
+        
+        function uploadModul() {
+            const judul = document.getElementById('modulJudul').value;
+            const mapel = document.getElementById('modulMapel').value;
+            
+            if (!judul || !mapel) {
+                alert('Judul dan mata pelajaran harus diisi!');
+                return;
+            }
+            
+            // In a real application, you would upload the file to a server
+            // Here we'll just simulate the upload
+            addNotification('Modul Pembelajaran', `Modul "${judul}" berhasil diupload`, 'fa-file-upload');
+            closeUploadModulModal();
+            
+            // Clear form
+            document.getElementById('uploadModulForm').reset();
+            document.getElementById('modulFileName').textContent = '';
+        }
+        
+        // CSS untuk file upload
+        const style = document.createElement('style');
+        style.textContent = `
+            .file-upload {
+                margin-top: 10px;
+            }
+            
+            .file-upload input[type="file"] {
+                display: none;
+            }
+            
+            .file-upload-label {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 30px;
+                border: 2px dashed var(--border-color);
+                border-radius: var(--border-radius);
+                cursor: pointer;
+                transition: var(--transition);
+                text-align: center;
+            }
+            
+            .file-upload-label:hover {
+                border-color: var(--secondary-color);
+                background-color: rgba(52, 152, 219, 0.05);
+            }
+            
+            .file-upload-label i {
+                font-size: 2rem;
+                color: var(--secondary-color);
+                margin-bottom: 10px;
+            }
+            
+            .file-name {
+                margin-top: 10px;
+                font-size: 0.9rem;
+                color: var(--gray-color);
+                text-align: center;
+            }
+            
+            /* Multiple select styling */
+            select[multiple] {
+                height: 120px;
+                padding: 10px;
+            }
+            
+            select[multiple] option {
+                padding: 8px;
+                margin: 2px 0;
+                border-radius: 4px;
+            }
+            
+            select[multiple] option:checked {
+                background-color: var(--secondary-color);
+                color: white;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
